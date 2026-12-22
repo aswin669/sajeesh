@@ -69,8 +69,10 @@ export const nav = [
 // In body text, **double asterisks** highlight words.
 export const about = {
   id: ["Sajeesh James", "Art Director | Director of Photography | Designer | Writer"],
-  statement: [["A creative mind.", 3], ["An observant eye.", 1]],
+  statement: [["A creative mind.", 4], ["An observant eye.", 4]], // starts right of the portrait (columns 1–3)
   text: "I'm Sajeesh James — an art director, photographer, filmmaker and visual storyteller driven by ideas and the power of images. I enjoy being involved from the first thought to the final frame.",
+  // shown right under the name and title (IMG_2297)
+  portrait: { src: "/portrait/about.jpg", width: 960, height: 1104, alt: "Black-and-white portrait of Sajeesh James in low light" },
   chapters: [
     {
       section: "approach",
@@ -87,7 +89,7 @@ export const about = {
     {
       section: "cinema",
       title: [["Shaping", 1], ["time and", 4], ["emotion.", 2]],
-      facts: [["Cinematographer", "Naam Nanna Mazhakal (short film)"], ["Writing / direction", "Kidilampally Cinematic Universe"]],
+      facts: [["Cinematographer", "Naam Nananja Mazhakal (short film)"], ["Writing / direction", "Kidilampally Cinematic Universe"]],
       body: "Cinematography and independent filmmaking bring together **visual composition, light** and cinematic storytelling — from writing and directing to shaping stories for screen and digital platforms.",
     },
     {

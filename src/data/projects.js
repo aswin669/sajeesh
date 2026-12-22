@@ -119,11 +119,44 @@ export const projects = [
     images: [{}, {}, {}],
   },
   {
-    slug: "naam-nanna-mazhakal", title: "Naam Nanna Mazhakal", type: "Short Film", year: "Cinematography", hue: 190,
-    lead: "**Naam Nanna Mazhakal** is a short film published on YouTube, shot as **cinematographer**.",
-    body: ["The project brought together **visual composition, light** and cinematic storytelling in an independent film context."],
-    facts: [["Role", "Cinematographer"]],
-    films: [{}], // TODO: add { src: "<YouTube embed URL>" }
+    slug: "naam-nananja-mazhakal", title: "Naam Nananja Mazhakal", type: "Short Film", year: "Cinematography", hue: 190,
+    lead: "**Naam Nananja Mazhakal** is a short film published on YouTube, shot as **cinematographer**.",
+    body: [
+      "The project brought together **visual composition, light** and cinematic storytelling in an independent film context.",
+      "A **Film Mortuary** production, written & directed by **Jamshi K S** and produced by **Shafirkhan**. Cinematography by Sajeesh James & Anu Madhu Joseph.",
+    ],
+    facts: [["Role", "Cinematographer"], ["Director", "Jamshi K S"], ["Production", "Film Mortuary"]],
+    cover: "/works/naam-nananja-mazhakal/cover.jpg", // film poster (IMG_4434)
+    // the film on YouTube (youtu.be/49AplXh0kS8), plays in the page; poster is YouTube's own thumbnail
+    films: [{ src: "https://www.youtube-nocookie.com/embed/49AplXh0kS8?autoplay=1&rel=0", poster: "/works/naam-nananja-mazhakal/film-poster.jpg" }],
+    images: [{}, {}],
+  },
+  {
+    slug: "oblivion", title: "Oblivion", type: "Short Film", year: "First short film", hue: 30,
+    lead: "Every filmmaker has a beginning. For me, it was **Oblivion** — an attempt to translate an idea into a **visual experience**.",
+    body: [
+      "My first short film marked the beginning of my journey into filmmaking, where **storytelling, visual language** and creative experimentation came together.",
+      "More than just a film, Oblivion was an opportunity to explore my passion for cinema, understand the art of **visual storytelling** and take my first step towards bringing stories to life.",
+      "**“Where will I find peace other than in Oblivion?”**",
+      "A project that will always remain special, not just for what it became, but for **where it all began.**",
+    ],
+    facts: [["Role", "Writer & Director"], ["Production", "Film Mortuary"]],
+    cover: "/works/oblivion/cover.jpg", // film poster (IMG_4439)
+    // the film on YouTube (youtu.be/VvDm30eu1E0), plays in the page; poster is YouTube's own thumbnail
+    films: [{ src: "https://www.youtube-nocookie.com/embed/VvDm30eu1E0?autoplay=1&rel=0", poster: "/works/oblivion/film-poster.jpg" }],
+    images: [{}, {}],
+  },
+  {
+    slug: "kidilampally-tale", title: "Kidilampally Tale", type: "Music Video", year: "Cinematography", hue: 350,
+    lead: "Bringing stories to life through **visuals, light, and composition.**",
+    body: [
+      "As the **Director of Photography**, I was responsible for shaping the visual language of this project, translating creative ideas into compelling frames through **camera movement, lighting, composition**, and visual storytelling.",
+      "Every frame was crafted to enhance the narrative, establish the mood, and create a **distinctive cinematic experience.**",
+    ],
+    facts: [["Role", "Director of Photography (DOP)"], ["Artist", "Moonsekhar"], ["Label", "Saina Music"]],
+    cover: "/works/kidilampally-tale/cover.jpg", // poster (IMG_4095)
+    // the video on YouTube (youtu.be/USyX1IumDg0), plays in the page; poster is YouTube's own thumbnail
+    films: [{ src: "https://www.youtube-nocookie.com/embed/USyX1IumDg0?autoplay=1&rel=0", poster: "/works/kidilampally-tale/film-poster.jpg" }],
     images: [{}, {}],
   },
   {

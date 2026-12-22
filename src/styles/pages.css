@@ -208,7 +208,7 @@ html.has-cursor .Work__stage, html.has-cursor .Work__title { cursor: none; }
 .project__facts dl::before, .project__facts dl::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 7px); opacity: 0.3; }
 .project__facts dl::before { top: 0; }
 .project__facts dl::after { bottom: 0; }
-.project__row { display: grid; grid-template-columns: 8ch minmax(0, 1fr); column-gap: 1.5ch; padding-block: 0.12rem; }
+.project__row { display: grid; grid-template-columns: 11ch minmax(0, 1fr); column-gap: 1.5ch; padding-block: 0.12rem; }
 .project__row dt, .project__row--head { opacity: 0.5; }
 .project__row dd { color: #fffaeb; }
 .project__row--head { padding-bottom: 0.45rem; font-size: 11px; letter-spacing: 0.06em; }
@@ -314,7 +314,7 @@ html.has-cursor .Work__stage, html.has-cursor .Work__title { cursor: none; }
   .project__actions .button { width: 100%; min-width: 0; }
   .project__overview { padding-block: clamp(4rem, 9vh, 6rem); }
   .project__facts { grid-column: 1 / -1; }
-  .project__row { grid-template-columns: 7ch minmax(0, 1fr); column-gap: 1ch; }
+  .project__row { grid-template-columns: 11ch minmax(0, 1fr); column-gap: 1ch; }
   .project__body { grid-column: 1 / -1; grid-row: 3; margin-top: clamp(3.2rem, 5vw, 6rem); }
   .project__section { padding-bottom: clamp(4rem, 9vh, 6rem); }
   .project__gallery { row-gap: 1.6rem; }
@@ -367,6 +367,10 @@ html.has-cursor .Work__stage, html.has-cursor .Work__title { cursor: none; }
 .Intro__cue { grid-column: 1 / span 3; grid-row: 5; align-self: end; justify-self: start; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
 .Intro__cue-line { width: 1px; height: 18px; background: currentColor; animation: cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
 .Intro__text { grid-column: 6 / span 5; grid-row: 5; max-width: 52ch; font-family: var(--sans); font-size: clamp(16px, 1.25vw, 21px); line-height: 1.25; text-wrap: pretty; opacity: 0.8; }
+
+/* portrait on the left of the "A creative mind. / An observant eye." statement (whose lines start at columns 4–5, see site.js) */
+.Intro__portrait { grid-column: 1 / span 3; grid-row: 2 / 5; align-self: center; justify-self: start; position: relative; z-index: 0; display: block; width: 100%; max-width: 360px; height: auto; }
+.Intro__statement { position: relative; z-index: 1; }
 
 .Chapter { padding-top: clamp(6rem, 14vh, 11rem); padding-bottom: clamp(6rem, 14vh, 11rem); }
 .Chapter__title { grid-row: 1; }
@@ -433,6 +437,8 @@ html.has-cursor .Work__stage, html.has-cursor .Work__title { cursor: none; }
   .Intro { padding-top: 6.5rem; padding-bottom: 7rem; }
   .Intro__id, .Intro__text { grid-column: 1 / -1; }
   .Intro__cue { display: none; }
+  .Intro__portrait { grid-column: 1 / span 6; grid-row: 2; align-self: start; max-width: 200px; margin-block: 1.5rem; }
+  .Intro__statement .Statement__mask:nth-child(even) { padding-left: 0; } /* both lines flush left */
   .Chapter { padding-top: clamp(4rem, 9vh, 6rem); padding-bottom: clamp(4rem, 9vh, 6rem); }
   .Chapter__facts { grid-column: 1 / -1; }
   .Chapter__row { column-gap: 1ch; }
