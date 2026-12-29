@@ -60,7 +60,7 @@ export default function About() {
           {about.portrait && (
             <img className="Intro__portrait" src={about.portrait.src} alt={about.portrait.alt} width={about.portrait.width} height={about.portrait.height} data-fade />
           )}
-          <Statement as="p" size="display" lines={about.statement} className="Intro__statement" delay={0.2} />
+          <Statement as="p" size="display" lines={about.statement} className="Intro__statement" delay={0.2} opening />
           <span className="Intro__cue" data-fade aria-hidden="true"><span className="Intro__cue-line" /><span>scroll</span></span>
           <Stagger as="p" className="Intro__text" delay={0.6}>{about.text}</Stagger>
         </section>
