@@ -15,7 +15,7 @@ const framing = {
   home: { x: 0, y: 0, z: 0, rx: 0.15, s: 1 },
   work: { x: 0, y: -0.2, z: 0, rx: 0.55, s: 1 },
   project: { x: 1.8, y: 0, z: -1, rx: 0.1, s: 1 },
-  about: { x: 0, y: 1.22, z: 0, rx: 0.04, s: 1 } /* adjusted for narrow screens, see frame() */,
+  about: { x: 0, y: 0.56, z: 0, rx: 0.04, s: 1 } /* adjusted for narrow screens, see frame() */,
   contact: { x: 0, y: 0, z: 0, rx: 0, s: 1 } /* placed by frame() */,
   lost: { x: 0, y: 0, z: 0, rx: 0, s: 1 },
 };
@@ -142,7 +142,7 @@ export class Experience {
     if (name !== "about") return { ...f, x: w < 800 ? 0 : f.x };
     const view = 2 * (w < 800 ? 12 : 9) * Math.tan(THREE.MathUtils.degToRad(20)) * (w / window.innerHeight);
     const s = Math.min(f.s, (view * (w > 1024 ? 0.5 : 0.92)) / BAT_WIDTH);
-    return { ...f, s, y: w < 800 ? -1.95 : f.y };
+    return { ...f, s, y: w < 800 ? -1.95 : w > 1024 ? f.y : 1.3 };
   }
 
   // The portrait fills the empty right side on desktop, and sits above the headline on smaller screens.
@@ -182,6 +182,10 @@ export class Experience {
     window.addEventListener("pointerup", this.onUp);
     document.documentElement.addEventListener("pointerleave", this.onLeave);
     window.addEventListener("resize", this.onResize);
+    // the scrollbar comes and goes with the page, so keep track of the width it takes
+    this.gutter = 0;
+    this.pageWidth = new ResizeObserver(() => (this.gutter = window.innerWidth - document.documentElement.clientWidth));
+    this.pageWidth.observe(document.documentElement);
   }
 
   // Throws up droplets where the pointer is; only the bat and the portrait react.
@@ -232,12 +236,17 @@ export class Experience {
     s.y += s.vy + (reducedMotion ? 0 : dt * 0.06 * (1 - bat));
     // pictures are flat: they always ease back to face the viewer, and sway instead of spinning
     if (isImage(this.scene)) s.y += (Math.round(s.y / TAU) * TAU - s.y) * Math.min(1, dt * 1.6);
-    const sway = reducedMotion ? 0 : Math.sin(time * 0.45) * (0.24 - 0.08 * this.uniforms.uFace.value) * bat;
+    const sway = reducedMotion ? 0 : Math.sin(time * 0.45) * (0.1 + 0.06 * this.uniforms.uFace.value) * bat;
     s.x = THREE.MathUtils.clamp(s.x + s.vx, -0.6, 0.6) * 0.995;
     const scroll = lenis.progress || 0;
     this.uniforms.uDim.value = 1 - (this.scene === "contact" && window.innerWidth > 1024 ? 0.45 : 0.68) * THREE.MathUtils.smoothstep(window.scrollY / window.innerHeight, 0.08, 0.45);
     this.group.rotation.y = s.y + sway + scroll * 1.2 * (1 - bat);
     this.group.rotation.x = (this.baseTilt ?? 0.15) + s.x + scroll * 0.25 * (1 - bat);
+
+    // centre the bat on the page itself, which is narrower than the window by the scrollbar
+    const perPx = (2 * this.camera.position.z * Math.tan(THREE.MathUtils.degToRad(20))) / window.innerHeight;
+    const shift = this.scene === "about" ? (-this.gutter / 2) * perPx / this.group.scale.x : 0;
+    this.points.position.x += (shift - this.points.position.x) * Math.min(1, dt * 4);
 
     // camera parallax
     const px = this.pointer.x > 5 ? 0 : this.pointer.x, py = this.pointer.y > 5 ? 0 : this.pointer.y;
@@ -256,6 +265,7 @@ export class Experience {
     window.removeEventListener("pointerup", this.onUp);
     document.documentElement.removeEventListener("pointerleave", this.onLeave);
     window.removeEventListener("resize", this.onResize);
+    this.pageWidth.disconnect();
     this.points.geometry.dispose();
     this.material.dispose();
     this.renderer.dispose();

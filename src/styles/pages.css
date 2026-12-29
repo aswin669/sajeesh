@@ -375,7 +375,8 @@ html.has-cursor .Work__stage, html.has-cursor .Work__title { cursor: none; }
 
 /* portrait on the left of the "A creative mind. / An observant eye." statement (whose lines start at columns 4–5, see site.js) */
 .Intro__portrait { grid-column: 1 / span 3; grid-row: 2 / 5; align-self: center; justify-self: start; position: relative; z-index: 0; display: block; width: 100%; max-width: 360px; height: auto; }
-.Intro__statement { position: relative; z-index: 1; }
+.Intro__statement { position: relative; z-index: 1; word-spacing: 0.12em; }
+@media (max-width: 1024px) { .Intro__statement .Statement__mask { white-space: normal; text-wrap: balance; } }
 
 /* desktop: name and portrait in a left column; the particle bat has the top centre to itself (see frame() in
    scene/Experience.js), with the statement and intro text centred under it. Sizes also follow the window height. */
@@ -383,7 +384,7 @@ html.has-cursor .Work__stage, html.has-cursor .Work__title { cursor: none; }
   .Intro { grid-template-rows: auto 1fr auto auto; padding-top: clamp(4.5rem, 11svh, 7.5rem); }
   .Intro__id { grid-column: 1 / span 4; max-width: 21em; }
   .Intro__portrait { grid-row: 2 / 5; align-self: end; width: min(21vw, 45svh); max-width: none; margin-bottom: 3.6rem; }
-  .Intro__statement { grid-column: 1 / -1; text-align: center; font-size: min(5vw, 10svh); }
+  .Intro__statement { grid-column: 1 / -1; text-align: center; font-size: min(3.8vw, 10svh); } /* one line, clear of the portrait */
   .Intro__statement .Statement__mask { grid-column: 1 / -1; }
   .Intro__text { grid-column: 4 / span 6; grid-row: 4; justify-self: center; max-width: 58ch; margin-top: clamp(0.9rem, 2.6svh, 2rem); text-align: center; text-wrap: balance; }
   .Intro__cue { grid-row: 4; }

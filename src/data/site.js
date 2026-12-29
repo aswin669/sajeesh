@@ -69,7 +69,7 @@ export const nav = [
 // In body text, **double asterisks** highlight words.
 export const about = {
   id: ["Sajeesh James", "Art Director | Director of Photography | Designer | Writer"],
-  statement: [["A creative mind.", 4], ["An observant eye.", 4]], // starts right of the portrait (columns 1–3)
+  statement: [["Let through the years", 4]], // starts right of the portrait (columns 1–3)
   text: "I'm Sajeesh James — an art director, photographer, filmmaker and visual storyteller driven by ideas and the power of images. I enjoy being involved from the first thought to the final frame.",
   // shown right under the name and title (IMG_2297)
   portrait: { src: "/portrait/about.jpg", width: 960, height: 1104, alt: "Black-and-white portrait of Sajeesh James in low light" },

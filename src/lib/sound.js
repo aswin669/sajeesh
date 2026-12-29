@@ -1,7 +1,10 @@
 import { store } from "./store.js";
 
-// Ambient drone + UI ticks with Tone.js. The drone starts when the visitor enters the site (browsers only allow
-// audio after a click or key press) and plays the whole visit; the footer toggle can still mute it for this visit.
+// Background music (an audio file, looped) + UI ticks with Tone.js. The music starts when the visitor enters the site
+// (browsers only allow audio after a click or key press) and plays the whole visit, also while films play; the footer toggle can still mute it.
+const MUSIC = "/audio/background.mp3"; // replace this file in public/audio to change the music
+const MUSIC_VOLUME = 1; // 0 to 1
+
 let Tone = null;
 let nodes = null;
 let loading = null;
@@ -14,31 +17,10 @@ async function load() {
       await Tone.start();
       const master = new Tone.Volume(-Infinity).toDestination();
       const reverb = new Tone.Reverb({ decay: 9, wet: 0.55 }).connect(master);
-      const filter = new Tone.Filter(620, "lowpass").connect(reverb);
-      new Tone.LFO({ frequency: 0.05, min: 380, max: 1100 }).connect(filter.frequency).start();
-
-      const pad = new Tone.PolySynth(Tone.AMSynth, {
-        harmonicity: 1.5,
-        envelope: { attack: 4, decay: 1, sustain: 0.8, release: 6 },
-        volume: -20,
-      }).connect(filter);
-
-      const noise = new Tone.Noise("pink").start();
-      const noiseFilter = new Tone.AutoFilter({ frequency: 0.08, baseFrequency: 200, octaves: 3 }).connect(reverb).start();
-      noise.volume.value = -42;
-      noise.connect(noiseFilter);
-
       const tick = new Tone.Synth({ oscillator: { type: "sine" }, envelope: { attack: 0.001, decay: 0.06, sustain: 0, release: 0.05 }, volume: -26 }).connect(reverb);
       const click = new Tone.MembraneSynth({ pitchDecay: 0.02, octaves: 4, envelope: { attack: 0.001, decay: 0.2, sustain: 0 }, volume: -20 }).connect(reverb);
 
-      const chords = [["D3", "A3", "E4"], ["B2", "F#3", "D4"], ["G2", "D3", "A3"], ["A2", "E3", "C#4"]];
-      let i = 0;
-      const loop = new Tone.Loop((time) => {
-        pad.triggerAttackRelease(chords[i++ % chords.length], 7, time);
-      }, 8).start(0);
-      Tone.getTransport().start();
-
-      nodes = { master, pad, tick, click, loop };
+      nodes = { master, tick, click };
       keepAlive();
       return nodes;
     })();
@@ -53,14 +35,39 @@ function keepAlive() {
     if (!store.get().sound || document.hidden) return;
     const ctx = Tone.getContext();
     if (ctx.state !== "running") ctx.resume?.();
-    if (Tone.getTransport().state !== "started") Tone.getTransport().start();
+    playMusic();
   };
   document.addEventListener("visibilitychange", wake);
   ["pointerdown", "keydown", "touchstart"].forEach((t) => window.addEventListener(t, wake, { passive: true }));
 }
 
+let music = null;
+let fade = 0;
+
+function playMusic() {
+  const on = store.get().sound;
+  if (!music) {
+    if (!on) return;
+    music = new Audio(MUSIC);
+    music.loop = true;
+    music.volume = 0;
+  }
+  if (on && music.paused) music.play().catch(() => {}); // refused until the visitor touches the page; keepAlive tries again
+  // ease the volume to its target, then stop the file when it is silent
+  clearInterval(fade);
+  fade = setInterval(() => {
+    const step = on ? 0.025 : -0.06;
+    music.volume = Math.min(MUSIC_VOLUME, Math.max(0, music.volume + step));
+    if (on ? music.volume >= MUSIC_VOLUME : music.volume <= 0) {
+      clearInterval(fade);
+      if (!on) music.pause();
+    }
+  }, 50);
+}
+
 export async function setSound(on) {
   store.set({ sound: on });
+  playMusic(); // straight away, while the browser still counts this as part of the click
   if (on) {
     const n = await load();
     n.master.volume.cancelScheduledValues(Tone.now());
