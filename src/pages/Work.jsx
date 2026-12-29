@@ -246,7 +246,7 @@ export default function Work() {
 
       {isTouch && (
         <div className="WorkPreview WorkPreview--touch" aria-live="polite">
-          <span className="WorkPreview__label">{shown.type} · {shown.year}</span>
+          <span className="WorkPreview__label">{[shown.type, shown.year].filter(Boolean).join(" · ")}</span>
           <button type="button" className="WorkPreview__cta" onClick={() => navigate(`/work/${shown.slug}`)}>Open project</button>
         </div>
       )}

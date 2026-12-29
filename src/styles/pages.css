@@ -227,6 +227,11 @@ html.has-cursor .Work__stage, html.has-cursor .Work__title { cursor: none; }
 .project__label > :last-child { grid-column: 9 / -1; justify-self: end; opacity: 0.4; color: var(--ink); font-variant-numeric: tabular-nums; }
 .project__label > :only-child { grid-column: 1 / -1; justify-self: start; opacity: 1; color: #ffd900; }
 .project__videos { display: grid; gap: clamp(3.2rem, 5vw, 6rem); }
+/* vertical reels side by side, centred, each at most 82vh tall; stacked on phones */
+@media (min-width: 769px) {
+  .project__videos--row { display: flex; justify-content: center; gap: 1rem; }
+  .project__videos--row .project__video { flex: 0 1 calc(82vh * 9 / 16); min-width: 0; }
+}
 .project__video, .project__shot { margin: 0; }
 .project__video-frame, .project__shot-frame { position: relative; overflow: hidden; background: #0c0c0c; }
 /* --aspect: per-film frame shape (e.g. 9 / 16 for a vertical reel); the frame is never taller than 82vh */

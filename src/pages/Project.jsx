@@ -14,6 +14,9 @@ const media = (item) => (typeof item === "string" ? item : item?.src) ?? undefin
 // "941 / 1672" → 0.5628 (width ÷ height)
 const ratio = (aspect) => { const [w, h] = String(aspect).split("/").map(Number); return h ? w / h : 1; };
 
+// one film at a time: starting a video pauses any other on the page
+const pauseOthers = (e) => document.querySelectorAll(".project__video video").forEach((v) => { if (v !== e.currentTarget) v.pause(); });
+
 function Film({ film, p, i }) {
   const [playing, setPlaying] = useState(false);
   const src = film?.src;
@@ -23,7 +26,7 @@ function Film({ film, p, i }) {
       <div className="project__video-frame" style={film?.aspect ? { "--aspect": film.aspect } : undefined}>
         {playing && src ? (
           embed ? <iframe src={src} title={`${p.title}, film ${i + 1}`} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
-                : <video src={src} controls autoPlay playsInline />
+                : <video src={src} controls autoPlay playsInline onPlay={pauseOthers} />
         ) : (
           <button type="button" className="project__video-face" onClick={() => setPlaying(true)} aria-label={`Play ${p.title}, film ${i + 1}`} data-cursor="plain">
             <span className="project__video-poster"><Cover hue={p.hue} variant={i + 2} src={film?.poster} /></span>
@@ -67,8 +70,8 @@ export default function Project() {
       gsap.fromTo(".project__lead", { autoAlpha: 0, y: 40, filter: "blur(10px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 1.4, ease: "expo", scrollTrigger: { trigger: ".project__lead", start: "top 85%", once: true } });
       // body lights up word by word
       gsap.fromTo(".project__body .Word", { opacity: 0.18 }, { opacity: 1, ease: "none", stagger: 0.05, scrollTrigger: { trigger: ".project__body", start: "top 75%", end: "bottom 60%", scrub: true } });
-      // gallery images settle as they enter
-      gsap.utils.toArray(".project__shot-frame > *").forEach((img) =>
+      // gallery images settle as they enter (skipped for `still` projects, whose edges must stay visible)
+      if (!p.still) gsap.utils.toArray(".project__shot-frame > *").forEach((img) =>
         gsap.fromTo(img, { scale: 1.14, yPercent: -4 }, { scale: 1, yPercent: 4, ease: "none", scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: true } }));
     }, el);
     return () => ctx.revert();
@@ -78,6 +81,7 @@ export default function Project() {
   const next = nextProject(slug), prev = prevProject(slug);
   const facts = [["Type", p.type], ["Place", p.place], ["Year", p.year], ...(p.facts ?? [])].filter(([, v]) => v);
   const films = p.films ?? [];
+  const reels = films.length > 1 && films.every((f) => f?.aspect && ratio(f.aspect) < 1); // all vertical: one row
   const images = p.images ?? [];
   const imageCount = images.reduce((n, img) => n + (img?.row ? img.row.length : 1), 0);
   const index = projects.indexOf(p);
@@ -111,7 +115,7 @@ export default function Project() {
         <section className="project__overview" data-section="overview">
           {p.lead && <p className="project__lead">{rich(p.lead)}</p>}
           <div className="project__facts" data-fade="scroll">
-            <div className="project__row project__row--head"><span>key</span><span>value</span></div>
+            <div className="project__row project__row--head"><span>key</span><span>{p.key ?? "value"}</span></div>
             <dl>
               {facts.map(([k, v]) => (
                 <div className="project__row" key={k}><dt>{k}</dt><dd>{v}</dd></div>
@@ -127,7 +131,7 @@ export default function Project() {
         {films.length > 0 && (
           <section className="project__section" data-section="film">
             <h2 className="project__label"><span>film</span><span>{String(films.length).padStart(2, "0")}</span></h2>
-            <div className="project__videos">
+            <div className={`project__videos${reels ? " project__videos--row" : ""}`}>
               {films.map((f, i) => <Film key={i} film={f} p={p} i={i} />)}
             </div>
           </section>
