@@ -124,6 +124,7 @@ a:hover .Arrow, button:hover .Arrow { transform: translate(0.15em, -0.15em); }
   display: inline-flex; align-items: center; gap: 8px; padding: 10px;
   font-family: var(--mono); font-size: 10px; line-height: 1.2; text-transform: uppercase; color: var(--fg);
 }
+.Footer__sound::after { content: ""; position: absolute; inset: -10px -14px; } /* easier to hit than the thin text */
 .Footer__sound-text { color: color-mix(in srgb, currentColor 60%, transparent); }
 .Footer__sound:hover .Footer__sound-text { color: currentColor; }
 .Footer__sound-wave { display: block; flex: none; overflow: hidden; }

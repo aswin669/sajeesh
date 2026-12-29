@@ -50,7 +50,7 @@ function SoundToggle() {
           <path className="Footer__sound-path" d="M6 -14 C 10 -10.5, 10 -7, 6 -3.5 S 2 3.5, 6 7 S 10 14, 6 17.5 S 2 24.5, 6 28 S 10 35, 6 38.5" />
         </g>
       </svg>
-      <span className="Footer__sound-text">Sound</span>
+      <span className="Footer__sound-text">{on ? "Sound on" : "Sound off"}</span>
     </button>
   );
 }

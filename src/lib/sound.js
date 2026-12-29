@@ -53,17 +53,20 @@ function playMusic() {
     music.volume = 0;
   }
   if (on && music.paused) music.play().catch(() => {}); // refused until the visitor touches the page; keepAlive tries again
-  // ease the volume to its target, then stop the file when it is silent
   clearInterval(fade);
+  if (!on) { // off means off, at once
+    music.pause();
+    music.volume = 0;
+    return;
+  }
   fade = setInterval(() => {
-    const step = on ? 0.025 : -0.06;
-    music.volume = Math.min(MUSIC_VOLUME, Math.max(0, music.volume + step));
-    if (on ? music.volume >= MUSIC_VOLUME : music.volume <= 0) {
-      clearInterval(fade);
-      if (!on) music.pause();
-    }
+    music.volume = Math.min(MUSIC_VOLUME, music.volume + 0.025);
+    if (music.volume >= MUSIC_VOLUME) clearInterval(fade);
   }, 50);
 }
+
+// while developing: a reloaded copy of this file must not leave the old music playing
+import.meta.hot?.dispose(() => { clearInterval(fade); music?.pause(); });
 
 export async function setSound(on) {
   store.set({ sound: on });
